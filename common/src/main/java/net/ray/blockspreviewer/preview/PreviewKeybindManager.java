@@ -50,7 +50,7 @@ public class PreviewKeybindManager {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player != null) {
             String status = config.togglePreview ? "§aON" : "§cOFF";
-            mc.player.displayClientMessage(Component.literal("§bBlocks Preview §7- " + status), true);
+            mc.player.sendOverlayMessage(Component.literal("§bBlocks Preview §7- " + status));
         }
     }
 
@@ -61,7 +61,7 @@ public class PreviewKeybindManager {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player != null) {
             String mode = config.blockFilter ? "§aFILTERED" : "§6ALL BLOCKS";
-            mc.player.displayClientMessage(Component.literal("§bBlock Filter §7- " + mode), true);
+            mc.player.sendOverlayMessage(Component.literal("§bBlock Filter §7- " + mode));
         }
     }
 

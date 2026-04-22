@@ -25,12 +25,12 @@ configurations {
 }
 
 dependencies {
-    modImplementation "net.fabricmc:fabric-loader:$rootProject.fabric_loader_version"
+    implementation "net.fabricmc:fabric-loader:$rootProject.fabric_loader_version"
 
-    modImplementation "net.fabricmc.fabric-api:fabric-api:$rootProject.fabric_api_version"
-    modApi "com.terraformersmc:modmenu:17.0.0-beta.1"
-    modApi "me.shedaniel.cloth:cloth-config-fabric:21.11.153"
-    common(project(path: ':common', configuration: 'namedElements')) { transitive false }
+    implementation "net.fabricmc.fabric-api:fabric-api:$rootProject.fabric_api_version"
+    implementation "com.terraformersmc:modmenu:18.0.0-alpha.8"
+    implementation "me.shedaniel.cloth:cloth-config-fabric:26.1.154"
+    common(project(path: ':common')) { transitive false }
     shadowBundle project(path: ':common', configuration: 'transformProductionFabric')
 }
 
@@ -47,6 +47,6 @@ shadowJar {
     archiveClassifier = 'dev-shadow'
 }
 
-remapJar {
-    input.set shadowJar.archiveFile
+jar {
+    archiveClassifier = "raw"
 }

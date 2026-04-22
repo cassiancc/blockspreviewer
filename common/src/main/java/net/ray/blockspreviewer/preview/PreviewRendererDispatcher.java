@@ -2,17 +2,13 @@ package net.ray.blockspreviewer.preview;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.ShapeRenderer;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
-import net.minecraft.client.renderer.blockentity.SignRenderer;
+import net.minecraft.client.renderer.block.BlockQuadOutput;
+import net.minecraft.client.renderer.block.ModelBlockRenderer;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -25,20 +21,30 @@ public class PreviewRendererDispatcher {
         float alpha = config.transparentOpacity;
 
         if (state == null || mc.level == null) return;
-        int light = LevelRenderer.getLightColor(mc.level, pos);
+        int light = LevelRenderer.getLightCoords(mc.level, pos);
 
         VertexConsumer originalConsumer = mc.renderBuffers().bufferSource().getBuffer(RenderTypes.translucentMovingBlock());
         VertexConsumer alphaConsumer = createAlphaVertexConsumer(originalConsumer,ConfigGetter.getConfig().transparentOpacity);
 
         poseStack.pushPose();
         try {
-
-            mc.getBlockRenderer().renderSingleBlock(
+            BlockQuadOutput quadOutput = (x, y, z, quad, instance) -> {
+                poseStack.pushPose();
+                poseStack.translate(x, y, z);
+                alphaConsumer.putBakedQuad(poseStack.last(), quad, instance);
+                poseStack.popPose();
+			};
+            var renderer = new ModelBlockRenderer(true, false, Minecraft.getInstance().getBlockColors());
+            renderer.tesselateBlock(
+                    quadOutput,
+                    0,
+                    0,
+                    0,
+                    mc.level,
+                    pos,
                     state,
-                    poseStack,
-                    renderType -> alphaConsumer,
-                    light,
-                    OverlayTexture.NO_OVERLAY
+                    Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(state),
+                    0
             );
         } finally {
             poseStack.popPose();
