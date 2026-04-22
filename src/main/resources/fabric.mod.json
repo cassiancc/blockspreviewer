@@ -21,12 +21,9 @@
       "net.ray.blockspreviewer.fabric.ModMenuIntegration"
     ]
   },
-  "mixins": [
-    "blocks_previewer.mixins.json"
-  ],
   "depends": {
     "fabricloader": "*",
-    "minecraft": ">=1.21.11",
+    "minecraft": "~26.1",
     "java": ">=21",
     "fabric-api": "*",
     "cloth-config": "*"
